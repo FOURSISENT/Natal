@@ -12,15 +12,22 @@
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
 
+  html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #052614;
+    color: #ffffff;
+  }
+
   /* ================= TAMPILAN AUDIENCE (FULLSCREEN) ================= */
   body.audience-view {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
     background:
-      radial-gradient(circle at 15% 18%, rgba(250, 204, 21, 0.20) 0%, transparent 32%),
-      radial-gradient(circle at 85% 20%, rgba(232, 121, 249, 0.22) 0%, transparent 35%),
-      radial-gradient(circle at 50% 85%, rgba(74, 222, 128, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 15% 18%, rgba(250, 204, 21, 0.22) 0%, transparent 32%),
+      radial-gradient(circle at 85% 20%, rgba(232, 121, 249, 0.24) 0%, transparent 35%),
+      radial-gradient(circle at 50% 85%, rgba(74, 222, 128, 0.18) 0%, transparent 45%),
       radial-gradient(circle at center, #0d5c2e 0%, #052614 65%, #021109 100%);
     display: flex;
     flex-direction: column;
@@ -41,6 +48,16 @@
       radial-gradient(circle at 4% 96%, rgba(16, 185, 129, 0.32), transparent 26%),
       radial-gradient(circle at 96% 96%, rgba(244, 114, 182, 0.24), transparent 26%);
     z-index: 0;
+  }
+
+  #audience-ui {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
   }
 
   .decor-corner {
@@ -163,6 +180,7 @@
     flex: 1;
     max-width: 1760px;
     max-height: 780px;
+    margin: 0 auto;
   }
 
   .audience-view .box.empty {
@@ -277,4 +295,591 @@
     50%  { transform: translate(12px, 12px) rotate(7deg) scale(1.02); }
     58%  { transform: translate(-16px, -18px) rotate(-9deg) scale(1.06); }
     67%  { transform: translate(20px, -10px) rotate(10deg) scale(1.05); }
-    75%  { transform: translate(-12px, 8
+    75%  { transform: translate(-12px, 8px) rotate(-6deg) scale(1.04); }
+    83%  { transform: translate(16px, -16px) rotate(8deg) scale(1.06); }
+    92%  { transform: translate(-10px, -6px) rotate(-5deg) scale(1.03); }
+    100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  }
+
+  .flying-box.entering {
+    animation: popupEnter 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  .flying-box.dancing {
+    animation: danceGroove5s 5s ease-in-out forwards;
+  }
+
+  .confetti-piece {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    border-radius: 3px;
+    will-change: transform, opacity;
+  }
+
+  /* ================= TAMPILAN PRESENTER (UTAMA) ================= */
+  body.presenter-view {
+    min-height: 100vh;
+    background: #071910;
+    color: #f9fafb;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    gap: 18px;
+  }
+
+  #presenter-ui {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 100%;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: #0f291c;
+    padding: 16px 22px;
+    border-radius: 14px;
+    border: 1px solid #1f5138;
+  }
+
+  .top-bar h1 {
+    font-size: 20px;
+    color: #fde047;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+  }
+
+  .sub-info {
+    font-size: 13px;
+    color: #a7f3d0;
+    margin-top: 4px;
+  }
+
+  .address-tag {
+    font-size: 12px;
+    background: #05140d;
+    color: #f0abfc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    user-select: all;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  #number-input {
+    width: 260px;
+    padding: 14px 18px;
+    font-size: 24px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2px solid #fde047;
+    background: #0f291c;
+    color: #ffffff;
+    outline: none;
+  }
+
+  #number-input:focus {
+    box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.25);
+  }
+
+  .btn {
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+
+  .btn:active { transform: scale(0.98); }
+  .btn-open { background: #c026d3; color: #ffffff; }
+  .btn-add { background: #22c55e; color: #052e16; }
+  .btn-undo { background: #facc15; color: #422006; }
+  .btn-reset { background: #ef4444; color: #ffffff; margin-left: auto; }
+
+  .preview-panel {
+    flex: 1;
+    min-height: 420px;
+    background: #04110b;
+    border: 1px solid #1f5138;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #a7f3d0;
+  }
+
+  .preview-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .preview-grid .box.empty {
+    background: rgba(15, 41, 28, 0.45);
+    border: 2px dashed #2d6a4f;
+    box-shadow: none;
+  }
+
+  .preview-grid .box.empty .box-number-label { color: #6ee7b7; }
+  .preview-grid .box-value { font-size: 2.6vw; }
+  .preview-grid .box-number-label { font-size: 14px; top: 10px; left: 12px; }
+</style>
+</head>
+<body>
+
+  <!-- TAMPILAN UTAMA (PRESENTER) -->
+  <div id="presenter-ui" style="display: none;">
+    <div class="top-bar">
+      <div>
+        <h1>Christmas Celebration — GLOW IN THE DARK (Presenter)</h1>
+        <div class="sub-info" id="status-text">Kotak terisi: 0 / 12 • Menyambung ke Firebase...</div>
+      </div>
+      <div class="address-tag" id="audience-url-display"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-open" type="button" onclick="openAudienceWindow()">Buka Window Audience</button>
+      <input type="text" id="number-input" placeholder="Ketik nomor..." autocomplete="off">
+      <button class="btn btn-add" type="button" onclick="addNumber()">Masuk (Enter)</button>
+      <button class="btn btn-undo" type="button" onclick="undoNumber()">Undo</button>
+      <button class="btn btn-reset" type="button" onclick="resetAll()">Reset</button>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-header">
+        <span>Pratinjau 12 Kotak — Tersinkronisasi Real-Time via Firebase (natal-kkc)</span>
+        <span>Bisa dibuka di browser, laptop, atau HP mana saja</span>
+      </div>
+      <div class="preview-grid" id="presenter-grid"></div>
+    </div>
+  </div>
+
+  <!-- TAMPILAN LAYAR AUDIENCE -->
+  <div id="audience-ui" style="display: none;">
+    <div class="decor-corner decor-tl">🌿✨</div>
+    <div class="decor-corner decor-tr">✨🌿</div>
+    <div class="decor-corner decor-bl">🎁🎄</div>
+    <div class="decor-corner decor-br">🎄🎁</div>
+    <div class="lantern-glow">🏮</div>
+
+    <div class="event-header">
+      <div class="event-kicker">Kingdom Kidz Club &amp; BPA Perwil Timur • Christmas Surprise Box</div>
+      <div class="event-title-line">
+        <span class="title-script">Christmas Celebration</span>
+        <span class="title-glow-yellow">✦ GLOW</span>
+        <span class="title-glow-sub">IN THE</span>
+        <span class="title-glow-pink">DARK ✦</span>
+      </div>
+    </div>
+
+    <div class="grid-container" id="audience-grid"></div>
+  </div>
+
+<script>
+  const TOTAL_BOXES = 12;
+  const DB_URL = 'https://natal-kkc-default-rtdb.firebaseio.com/undian_natal_kkc.json';
+  const AUDIENCE_HASH = '#audience';
+  const AUDIENCE_WINDOW_NAME = 'UndianNatalAudienceWindow';
+  const DANCE_DURATION_MS = 5000;
+
+  let isAudience = false;
+  let audienceWin = null;
+  let numbers = [];
+  let lastUpdatedAt = 0;
+  let isSaving = false;
+  let audienceUrl = '';
+
+  function detectAudienceMode() {
+    return window.location.hash === AUDIENCE_HASH;
+  }
+
+  function applyModeLayout() {
+    isAudience = detectAudienceMode();
+    const presenterEl = document.getElementById('presenter-ui');
+    const audienceEl = document.getElementById('audience-ui');
+    const urlTag = document.getElementById('audience-url-display');
+
+    document.body.classList.remove('audience-view', 'presenter-view');
+
+    if (isAudience) {
+      document.body.classList.add('audience-view');
+      if (presenterEl) presenterEl.style.display = 'none';
+      if (audienceEl) audienceEl.style.display = 'flex';
+      renderAudienceGrid(-1);
+    } else {
+      document.body.classList.add('presenter-view');
+      if (audienceEl) audienceEl.style.display = 'none';
+      if (presenterEl) presenterEl.style.display = 'flex';
+      if (urlTag) urlTag.textContent = 'Link Audience: ' + audienceUrl;
+      renderPresenter('Menyambung ke Firebase...');
+      const inputEl = document.getElementById('number-input');
+      if (inputEl) inputEl.focus();
+    }
+  }
+
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== 'object') {
+      return { numbers: [], updatedAt: 0, newIndex: -1 };
+    }
+    const list = Array.isArray(raw.numbers) ? raw.numbers.slice(0, TOTAL_BOXES) : [];
+    return {
+      numbers: list,
+      updatedAt: Number(raw.updatedAt) || 0,
+      newIndex: typeof raw.newIndex === 'number' ? raw.newIndex : -1
+    };
+  }
+
+  async function pushStateToFirebase(nextNumbers, newIndex = -1) {
+    const updatedAt = Date.now();
+    numbers = nextNumbers.slice(0, TOTAL_BOXES);
+    lastUpdatedAt = updatedAt;
+    isSaving = true;
+
+    if (!isAudience) {
+      renderPresenter('Menyimpan...');
+    }
+
+    const payload = {
+      numbers,
+      updatedAt,
+      newIndex
+    };
+
+    try {
+      const res = await fetch(DB_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!isAudience) {
+        renderPresenter('Terhubung (Real-Time)');
+      }
+    } catch {
+      if (!isAudience) {
+        renderPresenter('Gagal simpan ke Firebase — cek koneksi/Rules');
+      }
+    } finally {
+      isSaving = false;
+    }
+  }
+
+  async function pullStateFromFirebase() {
+    if (isSaving) return;
+    try {
+      const res = await fetch(`${DB_URL}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const state = normalizeState(data);
+
+      if (state.updatedAt !== lastUpdatedAt) {
+        const prevLen = numbers.length;
+        const isFirstLoad = lastUpdatedAt === 0;
+        numbers = state.numbers;
+        lastUpdatedAt = state.updatedAt;
+
+        if (isAudience) {
+          const animIdx = (!isFirstLoad && state.newIndex >= 0 && state.newIndex < numbers.length && numbers.length === prevLen + 1)
+            ? state.newIndex
+            : -1;
+
+          if (animIdx >= 0) {
+            playPopupToSlotAnimation(animIdx);
+          } else {
+            renderAudienceGrid(-1);
+          }
+        } else {
+          renderPresenter('Terhubung (Real-Time)');
+        }
+      } else if (!isAudience) {
+        renderPresenter('Terhubung (Real-Time)');
+      }
+    } catch {
+      if (!isAudience) {
+        renderPresenter('Menunggu koneksi Firebase...');
+      }
+    }
+  }
+
+  function openAudienceWindow() {
+    const features = 'width=1280,height=720,left=100,top=100,menubar=no,toolbar=no,location=no,status=no';
+    audienceWin = window.open(audienceUrl, AUDIENCE_WINDOW_NAME, features);
+
+    if (!audienceWin) {
+      alert('Pop-up diblokir browser. Izinkan pop-up untuk halaman ini lalu klik "Buka Window Audience" lagi.');
+      return;
+    }
+
+    audienceWin.focus();
+    const inputEl = document.getElementById('number-input');
+    if (inputEl) inputEl.focus();
+  }
+
+  function addNumber() {
+    const input = document.getElementById('number-input');
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) return;
+
+    if (numbers.length >= TOTAL_BOXES) {
+      alert('12 kotak sudah penuh. Klik Reset untuk memulai dari awal.');
+      input.focus();
+      return;
+    }
+
+    const newIndex = numbers.length;
+    input.value = '';
+    input.focus();
+    pushStateToFirebase([...numbers, val], newIndex);
+  }
+
+  function undoNumber() {
+    if (numbers.length === 0) return;
+    const inputEl = document.getElementById('number-input');
+    if (inputEl) inputEl.focus();
+    pushStateToFirebase(numbers.slice(0, -1), -1);
+  }
+
+  function resetAll() {
+    if (numbers.length === 0) return;
+    if (confirm('Hapus semua nomor dan kosongkan layar Audience?')) {
+      pushStateToFirebase([], -1);
+    }
+    const inputEl = document.getElementById('number-input');
+    if (inputEl) inputEl.focus();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderPresenter(connStatus = 'Terhubung (Real-Time)') {
+    const statusEl = document.getElementById('status-text');
+    if (statusEl) {
+      const isOpen = audienceWin && !audienceWin.closed;
+      statusEl.textContent = `Kotak terisi: ${numbers.length} / ${TOTAL_BOXES} • Status: ${connStatus} • Window Audience: ${isOpen ? 'terbuka' : 'bisa dibuka di tab/browser mana pun'}`;
+    }
+
+    const grid = document.getElementById('presenter-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    for (let i = 0; i < TOTAL_BOXES; i++) {
+      const val = numbers[i] || '';
+      const box = document.createElement('div');
+      box.className = 'box ' + (val ? 'filled' : 'empty');
+      box.innerHTML = `
+        <span class="box-number-label">#${i + 1}</span>
+        <span class="box-value">${escapeHtml(val)}</span>
+      `;
+      grid.appendChild(box);
+    }
+  }
+
+  function renderAudienceGrid(hideIndex = -1) {
+    const grid = document.getElementById('audience-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    for (let i = 0; i < TOTAL_BOXES; i++) {
+      const val = numbers[i] || '';
+      const isVisible = val !== '' && i !== hideIndex;
+      const box = document.createElement('div');
+      box.className = 'box ' + (isVisible ? 'filled' : 'empty');
+      box.dataset.slotIndex = i;
+      box.innerHTML = `
+        <span class="box-number-label">#${i + 1}</span>
+        <span class="box-value">${escapeHtml(val)}</span>
+      `;
+      grid.appendChild(box);
+    }
+  }
+
+  function spawnPoppersBurst(originX, originY, directionX = 0, count = 38) {
+    const colors = ['#fef08a', '#f0abfc', '#4ade80', '#fb7185', '#38bdf8', '#ffffff'];
+
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+
+      const w = 8 + Math.random() * 10;
+      const h = 6 + Math.random() * 12;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      piece.style.width = w + 'px';
+      piece.style.height = h + 'px';
+      piece.style.backgroundColor = color;
+      piece.style.boxShadow = `0 0 8px ${color}`;
+      piece.style.left = originX + 'px';
+      piece.style.top = originY + 'px';
+      piece.style.opacity = '1';
+
+      document.body.appendChild(piece);
+
+      const spreadAngle = directionX < 0
+        ? (-Math.PI * 0.85) + (Math.random() * Math.PI * 0.55)
+        : directionX > 0
+          ? (-Math.PI * 0.65) + (Math.random() * Math.PI * 0.55)
+          : (-Math.PI * 1.1) + (Math.random() * Math.PI * 1.2);
+
+      const speed = 220 + Math.random() * 440;
+      const vx = Math.cos(spreadAngle) * speed;
+      const vy = Math.sin(spreadAngle) * speed - 90;
+      const gravity = 680 + Math.random() * 260;
+      const rotSpeed = (Math.random() - 0.5) * 900;
+      const duration = 1100 + Math.random() * 650;
+      const startTime = performance.now();
+
+      function animateParticle(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const sec = elapsed / 1000;
+
+        const x = vx * sec;
+        const y = vy * sec + 0.5 * gravity * sec * sec;
+        const rot = rotSpeed * sec;
+        const alpha = t > 0.7 ? 1 - ((t - 0.7) / 0.3) : 1;
+
+        piece.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+        piece.style.opacity = Math.max(0, alpha).toFixed(2);
+
+        if (t < 1) {
+          requestAnimationFrame(animateParticle);
+        } else {
+          piece.remove();
+        }
+      }
+
+      requestAnimationFrame(animateParticle);
+    }
+  }
+
+  function playPopupToSlotAnimation(slotIndex) {
+    const val = numbers[slotIndex];
+    if (!val) {
+      renderAudienceGrid(-1);
+      return;
+    }
+
+    document.querySelectorAll('.flying-box').forEach((el) => el.remove());
+    renderAudienceGrid(slotIndex);
+
+    const grid = document.getElementById('audience-grid');
+    const targetSlot = grid ? grid.children[slotIndex] : null;
+    if (!targetSlot) {
+      renderAudienceGrid(-1);
+      return;
+    }
+
+    const targetRect = targetSlot.getBoundingClientRect();
+
+    const startW = Math.min(window.innerWidth * 0.48, 680);
+    const startH = Math.min(window.innerHeight * 0.42, 360);
+    const startLeft = (window.innerWidth - startW) / 2;
+    const startTop = (window.innerHeight - startH) / 2 + 24;
+    const centerX = startLeft + startW / 2;
+    const centerY = startTop + startH / 2;
+
+    const flyer = document.createElement('div');
+    flyer.className = 'flying-box entering';
+    flyer.style.width = startW + 'px';
+    flyer.style.height = startH + 'px';
+    flyer.style.left = startLeft + 'px';
+    flyer.style.top = startTop + 'px';
+    flyer.innerHTML = `
+      <span class="fly-label">#${slotIndex + 1}</span>
+      <span class="fly-badge">GLOW IN THE DARK ✨</span>
+      <span class="fly-value">${escapeHtml(val)}</span>
+    `;
+    document.body.appendChild(flyer);
+
+    spawnPoppersBurst(centerX, centerY, 0, 50);
+
+    let popperInterval = null;
+    setTimeout(() => {
+      flyer.classList.remove('entering');
+      flyer.classList.add('dancing');
+
+      spawnPoppersBurst(startLeft + 30, startTop + startH - 20, -1, 24);
+      spawnPoppersBurst(startLeft + startW - 30, startTop + startH - 20, 1, 24);
+
+      popperInterval = setInterval(() => {
+        spawnPoppersBurst(startLeft + 30, startTop + startH - 20, -1, 18);
+        spawnPoppersBurst(startLeft + startW - 30, startTop + startH - 20, 1, 18);
+      }, 1400);
+    }, 320);
+
+    setTimeout(() => {
+      if (popperInterval) clearInterval(popperInterval);
+      flyer.classList.remove('dancing');
+
+      const scaleX = targetRect.width / startW;
+      const scaleY = targetRect.height / startH;
+      const targetCenterX = targetRect.left + targetRect.width / 2;
+      const targetCenterY = targetRect.top + targetRect.height / 2;
+
+      const deltaX = targetCenterX - centerX;
+      const deltaY = targetCenterY - centerY;
+
+      flyer.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease';
+      flyer.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
+      flyer.style.boxShadow = '0 12px 28px rgba(0, 0, 0, 0.5)';
+
+      setTimeout(() => {
+        flyer.remove();
+        renderAudienceGrid(-1);
+      }, 660);
+    }, 320 + DANCE_DURATION_MS);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    audienceUrl = window.location.href.split('#')[0] + AUDIENCE_HASH;
+
+    const inputEl = document.getElementById('number-input');
+    if (inputEl) {
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addNumber();
+        }
+      });
+    }
+
+    applyModeLayout();
+    pullStateFromFirebase();
+    setInterval(pullStateFromFirebase, 600);
+  });
+
+  window.addEventListener('hashchange', () => {
+    audienceUrl = window.location.href.split('#')[0] + AUDIENCE_HASH;
+    applyModeLayout();
+    pullStateFromFirebase();
+  });
+</script>
+</body>
+</html>
