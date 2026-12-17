@@ -60,6 +60,33 @@
     z-index: 2;
   }
 
+  .sound-toggle-btn {
+    position: fixed;
+    top: 14px;
+    right: 76px;
+    z-index: 10000;
+    background: rgba(15, 41, 28, 0.85);
+    color: #fef08a;
+    border: 2px solid #facc15;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.4);
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+
+  .sound-toggle-btn:hover {
+    transform: scale(1.04);
+  }
+
+  .sound-toggle-btn.muted {
+    color: #fca5a5;
+    border-color: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+  }
+
   .decor-corner {
     position: fixed;
     pointer-events: none;
@@ -468,8 +495,8 @@
 
     <div class="preview-panel">
       <div class="preview-header">
-        <span>Pratinjau 12 Kotak — Tersinkronisasi Real-Time via Firebase (natal-kkc)</span>
-        <span>Bisa dibuka di browser, laptop, atau HP mana saja</span>
+        <span>Pratinjau 12 Kotak — Tersinkronisasi Real-Time via Firebase</span>
+        <span>Tip: Klik layar Audience sekali agar sound effect aktif</span>
       </div>
       <div class="preview-grid" id="presenter-grid"></div>
     </div>
@@ -477,6 +504,7 @@
 
   <!-- TAMPILAN LAYAR AUDIENCE -->
   <div id="audience-ui" style="display: none;">
+    <button id="sound-toggle-btn" class="sound-toggle-btn" type="button" onclick="toggleSound(event)">🔊 SFX ON</button>
     <div class="decor-corner decor-tl">🌿✨</div>
     <div class="decor-corner decor-tr">✨🌿</div>
     <div class="decor-corner decor-bl">🎁🎄</div>
@@ -498,7 +526,7 @@
 
 <script>
   const TOTAL_BOXES = 12;
-  const DB_URL = 'https://natal-kkc-default-rtdb.asia-southeast1.firebasedatabase.app/.json';
+  const DB_URL = 'https://natal-kkc-default-rtdb.asia-southeast1.firebasedatabase.app/undian_natal_kkc.json';
   const AUDIENCE_HASH = '#audience';
   const AUDIENCE_WINDOW_NAME = 'UndianNatalAudienceWindow';
   const DANCE_DURATION_MS = 5000;
@@ -509,6 +537,148 @@
   let lastUpdatedAt = 0;
   let isSaving = false;
   let audienceUrl = '';
+
+  /* ================= SOUND EFFECT (WEB AUDIO API) ================= */
+  let audioCtx = null;
+  let isSoundEnabled = true;
+
+  function ensureAudioContext() {
+    if (!isSoundEnabled) return null;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    } catch {
+      return null;
+    }
+  }
+
+  function updateSoundButtonUI() {
+    const btn = document.getElementById('sound-toggle-btn');
+    if (!btn) return;
+    if (isSoundEnabled) {
+      btn.textContent = '🔊 SFX ON';
+      btn.classList.remove('muted');
+    } else {
+      btn.textContent = '🔇 SFX OFF';
+      btn.classList.add('muted');
+    }
+  }
+
+  function toggleSound(e) {
+    if (e) e.stopPropagation();
+    isSoundEnabled = !isSoundEnabled;
+    if (isSoundEnabled) {
+      ensureAudioContext();
+      playSlotLandSound();
+    }
+    updateSoundButtonUI();
+  }
+
+  function playPopperPopSound() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+
+    // 1. Efek letusan popper singkat (noise burst)
+    const bufferSize = Math.floor(ctx.sampleRate * 0.16);
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+    }
+
+    const whiteNoise = ctx.createBufferSource();
+    whiteNoise.buffer = noiseBuffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1400, now);
+    filter.frequency.exponentialRampToValueAtTime(320, now + 0.16);
+
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.35, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+
+    whiteNoise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    whiteNoise.start(now);
+
+    // 2. Rangkaian nada perayaan / lonceng gembira saat muncul
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+    notes.forEach((freq, idx) => {
+      const start = now + idx * 0.075;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.18, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.32);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.34);
+    });
+  }
+
+  function playGroovePulseSound() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(392.0, now); // G4
+    osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.12); // D5
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.10, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  }
+
+  function playSlotLandSound() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const chord = [783.99, 1046.5]; // G5 -> C6
+    chord.forEach((freq, idx) => {
+      const start = now + idx * 0.06;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.14, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.26);
+    });
+  }
 
   function detectAudienceMode() {
     return window.location.hash === AUDIENCE_HASH;
@@ -526,6 +696,7 @@
       document.body.classList.add('audience-view');
       if (presenterEl) presenterEl.style.display = 'none';
       if (audienceEl) audienceEl.style.display = 'flex';
+      updateSoundButtonUI();
       renderAudienceGrid(-1);
     } else {
       document.body.classList.add('presenter-view');
@@ -818,6 +989,7 @@
     `;
     document.body.appendChild(flyer);
 
+    playPopperPopSound();
     spawnPoppersBurst(centerX, centerY, 0, 50);
 
     let popperInterval = null;
@@ -825,10 +997,12 @@
       flyer.classList.remove('entering');
       flyer.classList.add('dancing');
 
+      playGroovePulseSound();
       spawnPoppersBurst(startLeft + 30, startTop + startH - 20, -1, 24);
       spawnPoppersBurst(startLeft + startW - 30, startTop + startH - 20, 1, 24);
 
       popperInterval = setInterval(() => {
+        playGroovePulseSound();
         spawnPoppersBurst(startLeft + 30, startTop + startH - 20, -1, 18);
         spawnPoppersBurst(startLeft + startW - 30, startTop + startH - 20, 1, 18);
       }, 1400);
@@ -853,6 +1027,7 @@
       setTimeout(() => {
         flyer.remove();
         renderAudienceGrid(-1);
+        playSlotLandSound();
       }, 660);
     }, 320 + DANCE_DURATION_MS);
   }
@@ -869,6 +1044,10 @@
         }
       });
     }
+
+    document.addEventListener('pointerdown', () => {
+      ensureAudioContext();
+    }, { passive: true });
 
     applyModeLayout();
     pullStateFromFirebase();
