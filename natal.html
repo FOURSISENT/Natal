@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Celebration Glow in the Dark — Undian 12 Kotak</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  /* ================= TAMPILAN AUDIENCE (FULLSCREEN) ================= */
+  body.audience-view {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 15% 18%, rgba(250, 204, 21, 0.20) 0%, transparent 32%),
+      radial-gradient(circle at 85% 20%, rgba(232, 121, 249, 0.22) 0%, transparent 35%),
+      radial-gradient(circle at 50% 85%, rgba(74, 222, 128, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at center, #0d5c2e 0%, #052614 65%, #021109 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 36px 32px;
+    position: relative;
+  }
+
+  /* Dekorasi sudut daun & cahaya glow */
+  body.audience-view::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 4% 4%, rgba(34, 197, 94, 0.35), transparent 24%),
+      radial-gradient(circle at 96% 4%, rgba(250, 204, 21, 0.30), transparent 24%),
+      radial-gradient(circle at 4% 96%, rgba(16, 185, 129, 0.32), transparent 26%),
+      radial-gradient(circle at 96% 96%, rgba(244, 114, 182, 0.24), transparent 26%);
+    z-index: 0;
+  }
+
+  .decor-corner {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.55));
+  }
+
+  .decor-tl {
+    top: 10px;
+    left: 16px;
+    font-size: 42px;
+    transform: rotate(-18deg);
+  }
+
+  .decor-tr {
+    top: 10px;
+    right: 16px;
+    font-size: 42px;
+    transform: rotate(18deg);
+  }
+
+  .decor-bl {
+    bottom: 10px;
+    left: 18px;
+    font-size: 44px;
+    transform: rotate(-10deg);
+  }
+
+  .decor-br {
+    bottom: 10px;
+    right: 18px;
+    font-size: 44px;
+    transform: rotate(10deg);
+  }
+
+  .lantern-glow {
+    position: fixed;
+    top: 64px;
+    left: 34px;
+    font-size: 34px;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.95));
+    animation: lanternSwing 3.2s ease-in-out infinite;
+    transform-origin: top center;
+  }
+
+  @keyframes lanternSwing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  /* Judul Utama di layar Audience */
+  .event-header {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+
+  .event-kicker {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fef08a;
+    background: rgba(120, 53, 15, 0.75);
+    border: 2px solid #f59e0b;
+    padding: 5px 18px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
+  }
+
+  .event-title-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .title-script {
+    font-size: 34px;
+    font-weight: 900;
+    font-style: italic;
+    color: #fffbeb;
+    background: linear-gradient(180deg, #f59e0b, #b45309);
+    border: 3px solid #fef08a;
+    border-radius: 16px;
+    padding: 4px 18px;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+  }
+
+  .title-glow-yellow {
+    font-size: 46px;
+    font-weight: 950;
+    letter-spacing: 3px;
+    color: #fef08a;
+    text-shadow:
+      0 0 10px #fde047,
+      0 0 24px #facc15,
+      0 0 42px #eab308,
+      0 4px 0 #713f12;
+  }
+
+  .title-glow-sub {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #ffffff;
+    background: linear-gradient(90deg, #b45309, #d97706, #b45309);
+    border: 2px solid #fde047;
+    border-radius: 999px;
+    padding: 2px 14px;
+    box-shadow: 0 0 14px rgba(253, 224, 71, 0.5);
+  }
+
+  .title-glow-pink {
+    font-size: 46px;
+    font-weight: 950;
+    letter-spacing: 3px;
+    color: #fdf4ff;
+    text-shadow:
+      0 0 10px #f0abfc,
+      0 0 24px #e879f9,
+      0 0 44px #c026d3,
+      0 4px 0 #581c87;
+  }
+
+  .grid-container {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    flex: 1;
+    max-width: 1760px;
+    max-height: 780px;
+  }
+
+  /* Slot kosong di Audience benar-benar polosan/tidak terlihat */
+  .audience-view .box.empty {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .box {
+    background: linear-gradient(145deg, rgba(185, 28, 28, 0.92), rgba(113, 63, 18, 0.92));
+    border: 4px solid #fde047;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.55),
+      0 0 22px rgba(253, 224, 71, 0.35),
+      inset 0 0 16px rgba(254, 240, 138, 0.25);
+  }
+
+  .box-number-label {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #fef08a;
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
+  }
+
+  .box-value {
+    font-size: 4.5vw;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow:
+      0 0 14px rgba(254, 240, 138, 0.55),
+      0 4px 12px rgba(0, 0, 0, 0.65);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  /* Kotak popup utama di tengah layar */
+  .flying-box {
+    position: fixed;
+    z-index: 9998;
+    background: linear-gradient(145deg, #dc2626 0%, #9a3412 55%, #713f12 100%);
+    border: 6px solid #fef08a;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+      0 25px 70px rgba(0, 0, 0, 0.85),
+      0 0 45px rgba(250, 204, 21, 0.85),
+      0 0 85px rgba(232, 121, 249, 0.55);
+    pointer-events: none;
+    transform-origin: center center;
+  }
+
+  .flying-box .fly-badge {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fef08a;
+    background: rgba(5, 38, 20, 0.75);
+    border: 2px solid #4ade80;
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 0 14px rgba(74, 222, 128, 0.7);
+  }
+
+  .flying-box .fly-label {
+    position: absolute;
+    top: 16px;
+    left: 22px;
+    font-size: 22px;
+    font-weight: 900;
+    color: #fef08a;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
+  }
+
+  .flying-box .fly-value {
+    font-size: 7.2vw;
+    font-weight: 950;
+    color: #ffffff;
+    text-shadow:
+      0 0 18px rgba(254, 240, 138, 0.8),
+      0 0 36px rgba(232, 121, 249, 0.6),
+      0 6px 20px rgba(0, 0, 0, 0.65);
+    letter-spacing: 3px;
+  }
+
+  @keyframes popupEnter {
+    0% {
+      transform: scale(0.3) rotate(0deg);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.08) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes danceGroove5s {
+    0%   { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+    8%   { transform: translate(-18px, -16px) rotate(-9deg) scale(1.05); }
+    16%  { transform: translate(18px, -8px) rotate(9deg) scale(1.03); }
+    25%  { transform: translate(-14px, 10px) rotate(-7deg) scale(1.06); }
+    33%  { transform: translate(16px, -18px) rotate(10deg) scale(1.04); }
+    42%  { transform: translate(-20px, -6px) rotate(-10deg) scale(1.06); }
+    50%  { transform: translate(12px, 12px) rotate(7deg) scale(1.02); }
+    58%  { transform: translate(-16px, -18px) rotate(-9deg) scale(1.06); }
+    67%  { transform: translate(20px, -10px) rotate(10deg) scale(1.05); }
+    75%  { transform: translate(-12px, 8px) rotate(-6deg) scale(1.04); }
+    83%  { transform: translate(16px, -16px) rotate(8deg) scale(1.06); }
+    92%  { transform: translate(-10px, -6px) rotate(-5deg) scale(1.03); }
+    100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  }
+
+  .flying-box.entering {
+    animation: popupEnter 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  .flying-box.dancing {
+    animation: danceGroove5s 5s ease-in-out forwards;
+  }
+
+  .confetti-piece {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    border-radius: 3px;
+    will-change: transform, opacity;
+  }
+
+  /* ================= TAMPILAN PRESENTER (UTAMA) ================= */
+  body.presenter-view {
+    min-height: 100vh;
+    background: #071910;
+    color: #f9fafb;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    gap: 18px;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: #0f291c;
+    padding: 16px 22px;
+    border-radius: 14px;
+    border: 1px solid #1f5138;
+  }
+
+  .top-bar h1 {
+    font-size: 20px;
+    color: #fde047;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+  }
+
+  .sub-info {
+    font-size: 13px;
+    color: #a7f3d0;
+    margin-top: 4px;
+  }
+
+  .address-tag {
+    font-size: 12px;
+    background: #05140d;
+    color: #f0abfc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    user-select: all;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  #number-input {
+    width: 260px;
+    padding: 14px 18px;
+    font-size: 24px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2px solid #fde047;
+    background: #0f291c;
+    color: #ffffff;
+    outline: none;
+  }
+
+  #number-input:focus {
+    box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.25);
+  }
+
+  .btn {
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-open { background: #c026d3; color: #ffffff; }
+  .btn-add { background: #22c55e; color: #052e16; }
+  .btn-undo { background: #facc15; color: #422006; }
+  .btn-reset { background: #ef4444; color: #ffffff; margin-left: auto; }
+
+  .preview-panel {
+    flex: 1;
+    min-height: 420px;
+    background: #04110b;
+    border: 1px solid #1f5138;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #a7f3d0;
+  }
+
+  .preview-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .preview-grid .box.empty {
+    background: rgba(15, 41, 28, 0.45);
+    border: 2px dashed #2d6a4f;
+    box-shadow: none;
+  }
+
+  .preview-grid .box.empty .box-number-label {
+    color: #6ee7b7;
+  }
+
+  .preview-grid .box-value {
+    font-size: 2.6vw;
+  }
+
+  .preview-grid .box-number-label {
+    font-size: 14px;
+    top: 10px;
+    left: 12px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- TAMPILAN UTAMA (PRESENTER) -->
+  <div id="presenter-ui" style="display: none; flex-direction: column; gap: 18px; height: 100%;">
+    <div class="top-bar">
+      <div>
+        <h1>Christmas Celebration — GLOW IN THE DARK (Presenter)</h1>
+        <div class="sub-info" id="status-text">Kotak terisi: 0 / 12 • Window Audience: belum dibuka</div>
+      </div>
+      <div class="address-tag" id="audience-url-display"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-open" onclick="openAudienceWindow()">Buka Window Audience</button>
+      <input type="text" id="number-input" placeholder="Ketik nomor..." autocomplete="off" autofocus>
+      <button class="btn btn-add" onclick="addNumber()">Masuk (Enter)</button>
+      <button class="btn btn-undo" onclick="undoNumber()">Undo</button>
+      <button class="btn btn-reset" onclick="resetAll()">Reset</button>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-header">
+        <span>Pratinjau 12 Kotak — Tema Glow in the Dark (Popup joget + poppers 5 detik lalu masuk ke slot)</span>
+        <span>Tip: Pindahkan window Audience ke proyektor lalu tekan F11</span>
+      </div>
+      <div class="preview-grid" id="presenter-grid"></div>
+    </div>
+  </div>
+
+  <!-- TAMPILAN LAYAR AUDIENCE -->
+  <div id="audience-ui" style="display: none; width: 100%; height: 100%; flex-direction: column;">
+    <div class="decor-corner decor-tl">🌿✨</div>
+    <div class="decor-corner decor-tr">✨🌿</div>
+    <div class="decor-corner decor-bl">🎁🎄</div>
+    <div class="decor-corner decor-br">🎄🎁</div>
+    <div class="lantern-glow">🏮</div>
+
+    <div class="event-header">
+      <div class="event-kicker">Kingdom Kidz Club &amp; BPA Perwil Timur • Christmas Surprise Box</div>
+      <div class="event-title-line">
+        <span class="title-script">Christmas Celebration</span>
+        <span class="title-glow-yellow">✦ GLOW</span>
+        <span class="title-glow-sub">IN THE</span>
+        <span class="title-glow-pink">DARK ✦</span>
+      </div>
+    </div>
+
+    <div class="grid-container" id="audience-grid"></div>
+  </div>
+
+<script>
+  const TOTAL_BOXES = 12;
+  const STORAGE_KEY = 'undian_natal_glow_v1';
+  const CHANNEL_NAME = 'undian_natal_glow_channel_v1';
+  const AUDIENCE_HASH = '#audience';
+  const AUDIENCE_WINDOW_NAME = 'UndianNatalAudienceWindow';
+  const DANCE_DURATION_MS = 5000;
+
+  const isAudience = window.location.hash === AUDIENCE_HASH;
+  const channel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+  let audienceWin = null;
+  let numbers = loadNumbers();
+
+  const audienceUrl = window.location.href.split('#')[0] + AUDIENCE_HASH;
+
+  if (isAudience) {
+    document.body.classList.add('audience-view');
+    document.getElementById('audience-ui').style.display = 'flex';
+  } else {
+    document.body.classList.add('presenter-view');
+    document.getElementById('presenter-ui').style.display = 'flex';
+    document.getElementById('audience-url-display').textContent = 'Alamat Audience: ' + audienceUrl;
+  }
+
+  function loadNumbers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.slice(0, TOTAL_BOXES) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function broadcastState(nextNumbers, newIndex = -1) {
+    numbers = nextNumbers.slice(0, TOTAL_BOXES);
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(numbers));
+    } catch {}
+
+    const payload = { type: 'SYNC_NUMBERS', numbers, newIndex };
+
+    if (channel) {
+      channel.postMessage(payload);
+    }
+
+    if (audienceWin && !audienceWin.closed) {
+      audienceWin.postMessage(payload, '*');
+    }
+
+    renderPresenter();
+  }
+
+  function openAudienceWindow() {
+    const features = 'width=1280,height=720,left=100,top=100,menubar=no,toolbar=no,location=no,status=no';
+    audienceWin = window.open(audienceUrl, AUDIENCE_WINDOW_NAME, features);
+
+    if (!audienceWin) {
+      alert('Pop-up diblokir browser. Izinkan pop-up untuk halaman ini lalu klik "Buka Window Audience" lagi.');
+      return;
+    }
+
+    audienceWin.focus();
+    setTimeout(() => {
+      if (audienceWin && !audienceWin.closed) {
+        audienceWin.postMessage({ type: 'SYNC_NUMBERS', numbers, newIndex: -1 }, '*');
+      }
+      renderStatus();
+    }, 300);
+
+    document.getElementById('number-input').focus();
+  }
+
+  function addNumber() {
+    const input = document.getElementById('number-input');
+    const val = input.value.trim();
+    if (!val) return;
+
+    if (numbers.length >= TOTAL_BOXES) {
+      alert('12 kotak sudah penuh. Klik Reset untuk memulai dari awal.');
+      input.focus();
+      return;
+    }
+
+    const newIndex = numbers.length;
+    broadcastState([...numbers, val], newIndex);
+    input.value = '';
+    input.focus();
+  }
+
+  function undoNumber() {
+    if (numbers.length === 0) return;
+    broadcastState(numbers.slice(0, -1), -1);
+    document.getElementById('number-input').focus();
+  }
+
+  function resetAll() {
+    if (numbers.length === 0) return;
+    if (confirm('Hapus semua nomor dan kosongkan layar Audience?')) {
+      broadcastState([], -1);
+    }
+    document.getElementById('number-input').focus();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderStatus() {
+    const statusEl = document.getElementById('status-text');
+    if (!statusEl) return;
+    const isOpen = audienceWin && !audienceWin.closed;
+    statusEl.textContent = `Kotak terisi: ${numbers.length} / ${TOTAL_BOXES} • Window Audience: ${isOpen ? 'terbuka' : 'belum dibuka / tertutup'}`;
+  }
+
+  function renderPresenter() {
+    const grid = document.getElementById('presenter-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    for (let i = 0; i < TOTAL_BOXES; i++) {
+      const val = numbers[i] || '';
+      const box = document.createElement('div');
+      box.className = 'box ' + (val ? 'filled' : 'empty');
+      box.innerHTML = `
+        <span class="box-number-label">#${i + 1}</span>
+        <span class="box-value">${escapeHtml(val)}</span>
+      `;
+      grid.appendChild(box);
+    }
+    renderStatus();
+  }
+
+  function renderAudienceGrid(hideIndex = -1) {
+    const grid = document.getElementById('audience-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    for (let i = 0; i < TOTAL_BOXES; i++) {
+      const val = numbers[i] || '';
+      const isVisible = val !== '' && i !== hideIndex;
+      const box = document.createElement('div');
+      box.className = 'box ' + (isVisible ? 'filled' : 'empty');
+      box.dataset.slotIndex = i;
+      box.innerHTML = `
+        <span class="box-number-label">#${i + 1}</span>
+        <span class="box-value">${escapeHtml(val)}</span>
+      `;
+      grid.appendChild(box);
+    }
+  }
+
+  function spawnPoppersBurst(originX, originY, directionX = 0, count = 38) {
+    const colors = ['#fef08a', '#f0abfc', '#4ade80', '#fb7185', '#38bdf8', '#ffffff'];
+
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+
+      const w = 8 + Math.random() * 10;
+      const h = 6 + Math.random() * 12;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      piece.style.width = w + 'px';
+      piece.style.height = h + 'px';
+      piece.style.backgroundColor = color;
+      piece.style.boxShadow = `0 0 8px ${color}`;
+      piece.style.left = originX + 'px';
+      piece.style.top = originY + 'px';
+      piece.style.opacity = '1';
+
+      document.body.appendChild(piece);
+
+      const spreadAngle = directionX < 0
+        ? (-Math.PI * 0.85) + (Math.random() * Math.PI * 0.55)
+        : directionX > 0
+          ? (-Math.PI * 0.65) + (Math.random() * Math.PI * 0.55)
+          : (-Math.PI * 1.1) + (Math.random() * Math.PI * 1.2);
+
+      const speed = 220 + Math.random() * 440;
+      const vx = Math.cos(spreadAngle) * speed;
+      const vy = Math.sin(spreadAngle) * speed - 90;
+      const gravity = 680 + Math.random() * 260;
+      const rotSpeed = (Math.random() - 0.5) * 900;
+      const duration = 1100 + Math.random() * 650;
+      const startTime = performance.now();
+
+      function animateParticle(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const sec = elapsed / 1000;
+
+        const x = vx * sec;
+        const y = vy * sec + 0.5 * gravity * sec * sec;
+        const rot = rotSpeed * sec;
+        const alpha = t > 0.7 ? 1 - ((t - 0.7) / 0.3) : 1;
+
+        piece.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+        piece.style.opacity = Math.max(0, alpha).toFixed(2);
+
+        if (t < 1) {
+          requestAnimationFrame(animateParticle);
+        } else {
+          piece.remove();
+        }
+      }
+
+      requestAnimationFrame(animateParticle);
+    }
+  }
+
+  function playPopupToSlotAnimation(slotIndex) {
+    const val = numbers[slotIndex];
+    if (!val) {
+      renderAudienceGrid(-1);
+      return;
+    }
+
+    document.querySelectorAll('.flying-box').forEach((el) => el.remove());
+
+    renderAudienceGrid(slotIndex);
+
+    const grid = document.getElementById('audience-grid');
+    const targetSlot = grid.children[slotIndex];
+    if (!targetSlot) return;
+
+    const targetRect = targetSlot.getBoundingClientRect();
+
+    const startW = Math.min(window.innerWidth * 0.48, 680);
+    const startH = Math.min(window.innerHeight * 0.42, 360);
+    const startLeft = (window.innerWidth - startW) / 2;
+    const startTop = (window.innerHeight - startH) / 2 + 24;
+    const centerX = startLeft + startW / 2;
+    const centerY = startTop + startH / 2;
+
+    const flyer = document.createElement('div');
+    flyer.className = 'flying-box entering';
+    flyer.style.width = startW + 'px';
+    flyer.style.height = startH + 'px';
+    flyer.style.left = startLeft + 'px';
+    flyer.style.top = startTop + 'px';
+    flyer.innerHTML = `
+      <span class="fly-label">#${slotIndex + 1}</span>
+      <span class="fly-badge">GLOW IN THE DARK ✨</span>
+      <span class="fly-value">${escapeHtml(val)}</span>
+    `;
+    document.body.appendChild(flyer);
+
+    spawnPoppersBurst(centerX, centerY, 0, 50);
+
+    let popperInterval = null;
+    setTimeout(() => {
+      flyer.classList.remove('entering');
+      flyer.classList.add('dancing');
+
+      spawnPoppersBurst(startLeft + 30, startTop + startH - 20, -1, 24);
+      spawnPoppersBurst(startLeft + startW - 30, startTop + startH - 20, 1, 24);
+
+      popperInterval = setInterval(() => {
+        spawnPoppersBurst(startLeft + 30, startTop + startH - 20, -1, 18);
+        spawnPoppersBurst(startLeft + startW - 30, startTop + startH - 20, 1, 18);
+      }, 1400);
+    }, 320);
+
+    setTimeout(() => {
+      if (popperInterval) clearInterval(popperInterval);
+      flyer.classList.remove('dancing');
+
+      const scaleX = targetRect.width / startW;
+      const scaleY = targetRect.height / startH;
+      const targetCenterX = targetRect.left + targetRect.width / 2;
+      const targetCenterY = targetRect.top + targetRect.height / 2;
+
+      const deltaX = targetCenterX - centerX;
+      const deltaY = targetCenterY - centerY;
+
+      flyer.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease';
+      flyer.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
+      flyer.style.boxShadow = '0 12px 28px rgba(0, 0, 0, 0.5)';
+
+      setTimeout(() => {
+        flyer.remove();
+        renderAudienceGrid(-1);
+      }, 660);
+    }, 320 + DANCE_DURATION_MS);
+  }
+
+  function handleSyncData(data) {
+    if (!data || data.type !== 'SYNC_NUMBERS' || !Array.isArray(data.numbers)) return;
+    numbers = data.numbers.slice(0, TOTAL_BOXES);
+
+    if (isAudience) {
+      if (typeof data.newIndex === 'number' && data.newIndex >= 0 && data.newIndex < numbers.length) {
+        playPopupToSlotAnimation(data.newIndex);
+      } else {
+        renderAudienceGrid(-1);
+      }
+    } else {
+      renderPresenter();
+    }
+  }
+
+  const inputEl = document.getElementById('number-input');
+  if (inputEl) {
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addNumber();
+      }
+    });
+  }
+
+  window.addEventListener('message', (event) => {
+    handleSyncData(event.data);
+  });
+
+  if (channel) {
+    channel.onmessage = (event) => {
+      handleSyncData(event.data);
+    };
+  }
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY) {
+      const prevLen = numbers.length;
+      numbers = loadNumbers();
+      if (isAudience) {
+        if (numbers.length === prevLen + 1) {
+          playPopupToSlotAnimation(numbers.length - 1);
+        } else {
+          renderAudienceGrid(-1);
+        }
+      } else {
+        renderPresenter();
+      }
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    window.location.reload();
+  });
+
+  if (isAudience) {
+    renderAudienceGrid(-1);
+  } else {
+    renderPresenter();
+    setInterval(renderStatus, 1000);
+  }
+</script>
+</body>
+</html>
