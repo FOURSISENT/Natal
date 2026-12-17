@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Celebration Glow in the Dark — Undian 12 Kotak</title>
+<title>Kingdom Kidz Club — Christmas Surprise Box</title>
 <style>
   * {
     box-sizing: border-box;
@@ -33,7 +33,7 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 24px 36px 32px;
+    padding: 20px 36px 30px;
     position: relative;
   }
 
@@ -60,33 +60,6 @@
     z-index: 2;
   }
 
-  .sound-toggle-btn {
-    position: fixed;
-    top: 14px;
-    right: 76px;
-    z-index: 10000;
-    background: rgba(15, 41, 28, 0.85);
-    color: #fef08a;
-    border: 2px solid #facc15;
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 0 14px rgba(250, 204, 21, 0.4);
-    transition: transform 0.15s ease, opacity 0.2s ease;
-  }
-
-  .sound-toggle-btn:hover {
-    transform: scale(1.04);
-  }
-
-  .sound-toggle-btn.muted {
-    color: #fca5a5;
-    border-color: #ef4444;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
-  }
-
   .decor-corner {
     position: fixed;
     pointer-events: none;
@@ -94,16 +67,16 @@
     filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.55));
   }
 
-  .decor-tl { top: 10px; left: 16px; font-size: 42px; transform: rotate(-18deg); }
-  .decor-tr { top: 10px; right: 16px; font-size: 42px; transform: rotate(18deg); }
-  .decor-bl { bottom: 10px; left: 18px; font-size: 44px; transform: rotate(-10deg); }
-  .decor-br { bottom: 10px; right: 18px; font-size: 44px; transform: rotate(10deg); }
+  .decor-tl { top: 10px; left: 16px; font-size: 40px; transform: rotate(-18deg); }
+  .decor-tr { top: 10px; right: 16px; font-size: 40px; transform: rotate(18deg); }
+  .decor-bl { bottom: 10px; left: 18px; font-size: 42px; transform: rotate(-10deg); }
+  .decor-br { bottom: 10px; right: 18px; font-size: 42px; transform: rotate(10deg); }
 
   .lantern-glow {
     position: fixed;
-    top: 64px;
+    top: 68px;
     left: 34px;
-    font-size: 34px;
+    font-size: 32px;
     pointer-events: none;
     z-index: 2;
     filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.95));
@@ -116,84 +89,47 @@
     50% { transform: rotate(6deg); }
   }
 
+  /* Judul 2 Baris Bertumpuk di Layar Audience */
   .event-header {
     position: relative;
     z-index: 5;
     text-align: center;
-    line-height: 1.05;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 10px;
   }
 
-  .event-kicker {
-    display: inline-block;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #fef08a;
-    background: rgba(120, 53, 15, 0.75);
-    border: 2px solid #f59e0b;
-    padding: 5px 18px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-    box-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
-  }
-
-  .event-title-line {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-
-  .title-script {
-    font-size: 34px;
-    font-weight: 900;
-    font-style: italic;
-    color: #fffbeb;
-    background: linear-gradient(180deg, #f59e0b, #b45309);
-    border: 3px solid #fef08a;
-    border-radius: 16px;
-    padding: 4px 18px;
-    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
-    box-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
-  }
-
-  .title-glow-yellow {
-    font-size: 46px;
+  .title-top-row {
+    font-size: 40px;
     font-weight: 950;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
     color: #fef08a;
+    background: linear-gradient(90deg, rgba(120, 53, 15, 0.85), rgba(146, 64, 14, 0.92), rgba(120, 53, 15, 0.85));
+    border: 3px solid #fde047;
+    border-radius: 18px;
+    padding: 6px 28px;
     text-shadow:
-      0 0 10px #fde047,
-      0 0 24px #facc15,
-      0 0 42px #eab308,
-      0 4px 0 #713f12;
+      0 0 12px rgba(250, 204, 21, 0.85),
+      0 3px 8px rgba(0, 0, 0, 0.7);
+    box-shadow:
+      0 0 22px rgba(251, 191, 36, 0.5),
+      inset 0 0 12px rgba(254, 240, 138, 0.25);
   }
 
-  .title-glow-sub {
-    font-size: 16px;
-    font-weight: 900;
-    letter-spacing: 4px;
-    color: #ffffff;
-    background: linear-gradient(90deg, #b45309, #d97706, #b45309);
-    border: 2px solid #fde047;
-    border-radius: 999px;
-    padding: 2px 14px;
-    box-shadow: 0 0 14px rgba(253, 224, 71, 0.5);
-  }
-
-  .title-glow-pink {
+  .title-bottom-row {
     font-size: 46px;
     font-weight: 950;
-    letter-spacing: 3px;
+    font-style: italic;
+    letter-spacing: 2px;
     color: #fdf4ff;
     text-shadow:
       0 0 10px #f0abfc,
       0 0 24px #e879f9,
-      0 0 44px #c026d3,
-      0 4px 0 #581c87;
+      0 0 42px #c026d3,
+      0 4px 0 #4a044e;
+    line-height: 1.05;
   }
 
   .grid-container {
@@ -206,7 +142,7 @@
     width: 100%;
     flex: 1;
     max-width: 1760px;
-    max-height: 780px;
+    max-height: 760px;
     margin: 0 auto;
   }
 
@@ -433,6 +369,8 @@
   .btn-open { background: #c026d3; color: #ffffff; }
   .btn-add { background: #22c55e; color: #052e16; }
   .btn-undo { background: #facc15; color: #422006; }
+  .btn-sfx { background: #0284c7; color: #ffffff; }
+  .btn-sfx.muted { background: #4b5563; color: #e5e7eb; }
   .btn-reset { background: #ef4444; color: #ffffff; margin-left: auto; }
 
   .preview-panel {
@@ -479,7 +417,7 @@
   <div id="presenter-ui" style="display: none;">
     <div class="top-bar">
       <div>
-        <h1>Christmas Celebration — GLOW IN THE DARK (Presenter)</h1>
+        <h1>Kingdom Kidz Club — Christmas Surprise Box (Presenter)</h1>
         <div class="sub-info" id="status-text">Kotak terisi: 0 / 12 • Menyambung ke Firebase...</div>
       </div>
       <div class="address-tag" id="audience-url-display"></div>
@@ -490,6 +428,7 @@
       <input type="text" id="number-input" placeholder="Ketik nomor..." autocomplete="off">
       <button class="btn btn-add" type="button" onclick="addNumber()">Masuk (Enter)</button>
       <button class="btn btn-undo" type="button" onclick="undoNumber()">Undo</button>
+      <button id="sfx-toggle-btn" class="btn btn-sfx" type="button" onclick="toggleSound()">🔊 SFX: ON</button>
       <button class="btn btn-reset" type="button" onclick="resetAll()">Reset</button>
     </div>
 
@@ -504,7 +443,6 @@
 
   <!-- TAMPILAN LAYAR AUDIENCE -->
   <div id="audience-ui" style="display: none;">
-    <button id="sound-toggle-btn" class="sound-toggle-btn" type="button" onclick="toggleSound(event)">🔊 SFX ON</button>
     <div class="decor-corner decor-tl">🌿✨</div>
     <div class="decor-corner decor-tr">✨🌿</div>
     <div class="decor-corner decor-bl">🎁🎄</div>
@@ -512,13 +450,8 @@
     <div class="lantern-glow">🏮</div>
 
     <div class="event-header">
-      <div class="event-kicker">Kingdom Kidz Club &amp; BPA Perwil Timur • Christmas Surprise Box</div>
-      <div class="event-title-line">
-        <span class="title-script">Christmas Celebration</span>
-        <span class="title-glow-yellow">✦ GLOW</span>
-        <span class="title-glow-sub">IN THE</span>
-        <span class="title-glow-pink">DARK ✦</span>
-      </div>
+      <div class="title-top-row">✨ Kingdom Kidz Club ✨</div>
+      <div class="title-bottom-row">Christmas Surprise Box</div>
     </div>
 
     <div class="grid-container" id="audience-grid"></div>
@@ -560,25 +493,26 @@
   }
 
   function updateSoundButtonUI() {
-    const btn = document.getElementById('sound-toggle-btn');
+    const btn = document.getElementById('sfx-toggle-btn');
     if (!btn) return;
     if (isSoundEnabled) {
-      btn.textContent = '🔊 SFX ON';
+      btn.textContent = '🔊 SFX: ON';
       btn.classList.remove('muted');
     } else {
-      btn.textContent = '🔇 SFX OFF';
+      btn.textContent = '🔇 SFX: OFF';
       btn.classList.add('muted');
     }
   }
 
-  function toggleSound(e) {
-    if (e) e.stopPropagation();
+  function toggleSound() {
     isSoundEnabled = !isSoundEnabled;
     if (isSoundEnabled) {
       ensureAudioContext();
       playSlotLandSound();
     }
     updateSoundButtonUI();
+    const inputEl = document.getElementById('number-input');
+    if (inputEl) inputEl.focus();
   }
 
   function playPopperPopSound() {
@@ -587,7 +521,6 @@
 
     const now = ctx.currentTime;
 
-    // 1. Efek letusan popper singkat (noise burst)
     const bufferSize = Math.floor(ctx.sampleRate * 0.16);
     const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const output = noiseBuffer.getChannelData(0);
@@ -612,8 +545,7 @@
     noiseGain.connect(ctx.destination);
     whiteNoise.start(now);
 
-    // 2. Rangkaian nada perayaan / lonceng gembira saat muncul
-    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+    const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((freq, idx) => {
       const start = now + idx * 0.075;
       const osc = ctx.createOscillator();
@@ -642,8 +574,8 @@
     const gain = ctx.createGain();
 
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(392.0, now); // G4
-    osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.12); // D5
+    osc.frequency.setValueAtTime(392.0, now);
+    osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.12);
 
     gain.gain.setValueAtTime(0.001, now);
     gain.gain.linearRampToValueAtTime(0.10, now + 0.02);
@@ -660,7 +592,7 @@
     if (!ctx) return;
 
     const now = ctx.currentTime;
-    const chord = [783.99, 1046.5]; // G5 -> C6
+    const chord = [783.99, 1046.5];
     chord.forEach((freq, idx) => {
       const start = now + idx * 0.06;
       const osc = ctx.createOscillator();
@@ -696,13 +628,13 @@
       document.body.classList.add('audience-view');
       if (presenterEl) presenterEl.style.display = 'none';
       if (audienceEl) audienceEl.style.display = 'flex';
-      updateSoundButtonUI();
       renderAudienceGrid(-1);
     } else {
       document.body.classList.add('presenter-view');
       if (audienceEl) audienceEl.style.display = 'none';
       if (presenterEl) presenterEl.style.display = 'flex';
       if (urlTag) urlTag.textContent = 'Link Audience: ' + audienceUrl;
+      updateSoundButtonUI();
       renderPresenter('Menyambung ke Firebase...');
       const inputEl = document.getElementById('number-input');
       if (inputEl) inputEl.focus();
@@ -711,13 +643,14 @@
 
   function normalizeState(raw) {
     if (!raw || typeof raw !== 'object') {
-      return { numbers: [], updatedAt: 0, newIndex: -1 };
+      return { numbers: [], updatedAt: 0, newIndex: -1, soundEnabled: true };
     }
     const list = Array.isArray(raw.numbers) ? raw.numbers.slice(0, TOTAL_BOXES) : [];
     return {
       numbers: list,
       updatedAt: Number(raw.updatedAt) || 0,
-      newIndex: typeof raw.newIndex === 'number' ? raw.newIndex : -1
+      newIndex: typeof raw.newIndex === 'number' ? raw.newIndex : -1,
+      soundEnabled: typeof raw.soundEnabled === 'boolean' ? raw.soundEnabled : true
     };
   }
 
@@ -734,7 +667,8 @@
     const payload = {
       numbers,
       updatedAt,
-      newIndex
+      newIndex,
+      soundEnabled: isSoundEnabled
     };
 
     try {
@@ -763,6 +697,11 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       const state = normalizeState(data);
+
+      isSoundEnabled = state.soundEnabled;
+      if (!isAudience) {
+        updateSoundButtonUI();
+      }
 
       if (state.updatedAt !== lastUpdatedAt) {
         const prevLen = numbers.length;
@@ -843,10 +782,10 @@
 
   function escapeHtml(str) {
     return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"');
   }
 
   function renderPresenter(connStatus = 'Terhubung (Real-Time)') {
